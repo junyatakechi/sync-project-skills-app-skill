@@ -2,7 +2,7 @@
 name: update-project-skills-skill
 description: プロジェクトのフォルダ内（.agents/skills/）にある、gitで管理しているスキルを、リモートの最新に更新するスキル。「スキルを更新して」「スキルに更新があるか見て」「スキルを最新にして」「スキルをpullして」のように言われたときに使う。更新があるスキルと新しいcommitの件名を見せ、ユーザーが選んだスキルだけを git pull --ff-only で取り込む。手元に変更があるスキルや、pushしていないcommitがあるスキルは取り込まない。新しいスキルのclone・commit・pushはしない。
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   repository: "https://github.com/junyatakechi/update-project-skills-skill"
 ---
 
@@ -52,7 +52,8 @@ sh .agents/skills/update-project-skills-skill/scripts/pull.sh <スキル名> [<�
 ### 4. 結果を伝える
 
 - 取り込んだスキルと、取り込めなかったスキルとその理由を伝える。
-- 取り込んだ変更は、新しいセッションから確実に効くことを伝える。この会話ですでに読み込んだスキルは、古い本文のまま残るため。
+- 取り込んだスキルを、この会話ですでに読み込んでいたら、Skillツールで読み込み直す。読み込み直せば、この会話でも新しい本文が効く。
+- ただし、読み込み直しても古い本文は会話の中に残り、新旧で食い違う指示が出ることがある。確実に効くのは新しいセッションであることも伝える。
 
 ## しないこと
 
