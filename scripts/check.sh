@@ -10,6 +10,7 @@
 #         fetch-failed リモートから取得できない（オフライン・認証切れなど）
 #         no-upstream  追跡するリモートのブランチが無い
 #         not-git      gitで管理していない
+# 置き場の外のリポジトリの中を指すリンクのスキルは、そのリポジトリで調べる（lib.sh の repo_of）。
 # behind の行の下には、新しいcommitの件名を「  - <件名>」で続ける。
 # 使い方: sh scripts/check.sh
 set -u
@@ -21,26 +22,29 @@ skills_dir=$(cd "$(dirname "$0")/../.." && pwd)
 GIT_TERMINAL_PROMPT=0
 export GIT_TERMINAL_PROMPT
 
+. "$(dirname "$0")/lib.sh"
+
 for dir in "$skills_dir"/*/; do
   [ -d "$dir" ] || continue
   name=$(basename "$dir")
 
-  if [ ! -e "$dir.git" ]; then
+  repo=$(repo_of "${dir%/}")
+  if [ -z "$repo" ]; then
     printf '%s\tnot-git\t0\n' "$name"
     continue
   fi
-  if ! git -C "$dir" fetch --quiet 2>/dev/null; then
+  if ! git -C "$repo" fetch --quiet 2>/dev/null; then
     printf '%s\tfetch-failed\t0\n' "$name"
     continue
   fi
-  if ! git -C "$dir" rev-parse --abbrev-ref '@{u}' > /dev/null 2>&1; then
+  if ! git -C "$repo" rev-parse --abbrev-ref '@{u}' > /dev/null 2>&1; then
     printf '%s\tno-upstream\t0\n' "$name"
     continue
   fi
 
-  behind=$(git -C "$dir" rev-list --count 'HEAD..@{u}')
-  ahead=$(git -C "$dir" rev-list --count '@{u}..HEAD')
-  if [ -n "$(git -C "$dir" status --porcelain)" ]; then
+  behind=$(git -C "$repo" rev-list --count 'HEAD..@{u}')
+  ahead=$(git -C "$repo" rev-list --count '@{u}..HEAD')
+  if [ -n "$(git -C "$repo" status --porcelain)" ]; then
     state=dirty
   elif [ "$ahead" -gt 0 ]; then
     state=ahead
@@ -52,6 +56,6 @@ for dir in "$skills_dir"/*/; do
 
   printf '%s\t%s\t%s\n' "$name" "$state" "$behind"
   if [ "$state" = behind ]; then
-    git -C "$dir" log --format='  - %s' 'HEAD..@{u}'
+    git -C "$repo" log --format='  - %s' 'HEAD..@{u}'
   fi
 done

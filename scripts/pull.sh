@@ -1,6 +1,7 @@
 #!/bin/sh
 # 指定したスキルだけを、git pull --ff-only でリモートの最新にする。
 # 手元に変更があるスキルは取り込まずに飛ばす。
+# 置き場の外のリポジトリの中を指すリンクのスキルは、そのリポジトリを pull する（lib.sh の repo_of）。
 # 取り込んだあと、SKILL.md の name がフォルダ名と違えば、フォルダ名を name に変える。
 # 出力: 1行に1スキル。「スキル名: 結果」。
 #   1つでも取り込めないか、フォルダ名を変えられなければ、終了コード1を返す。
@@ -19,6 +20,8 @@ skills_dir=$(cd "$(dirname "$0")/../.." && pwd)
 GIT_TERMINAL_PROMPT=0
 export GIT_TERMINAL_PROMPT
 
+. "$(dirname "$0")/lib.sh"
+
 status=0
 for name in "$@"; do
   dir="$skills_dir/$name"
@@ -30,18 +33,19 @@ for name in "$@"; do
       continue
       ;;
   esac
-  if [ ! -e "$dir/.git" ]; then
+  repo=$(repo_of "$dir")
+  if [ -z "$repo" ]; then
     echo "$name: gitで管理しているスキルではありません"
     status=1
     continue
   fi
-  if [ -n "$(git -C "$dir" status --porcelain)" ]; then
+  if [ -n "$(git -C "$repo" status --porcelain)" ]; then
     echo "$name: 手元に変更があるので取り込みません"
     status=1
     continue
   fi
 
-  if ! out=$(git -C "$dir" pull --ff-only --quiet 2>&1); then
+  if ! out=$(git -C "$repo" pull --ff-only --quiet 2>&1); then
     echo "$name: 取り込めませんでした: $out"
     status=1
     continue
