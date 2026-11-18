@@ -1,7 +1,9 @@
 #!/bin/sh
 # 指定したスキルだけを、git pull --ff-only でリモートの最新にする。
 # 手元に変更があるスキルは取り込まずに飛ばす。
-# 出力: 1行に1スキル。「スキル名: 結果」。1つでも取り込めなければ、終了コード1を返す。
+# 取り込んだあと、SKILL.md の name がフォルダ名と違えば、フォルダ名を name に変える。
+# 出力: 1行に1スキル。「スキル名: 結果」。
+#   1つでも取り込めないか、フォルダ名を変えられなければ、終了コード1を返す。
 # 使い方: sh scripts/pull.sh <スキル名> [<スキル名>...]
 set -u
 
@@ -39,10 +41,39 @@ for name in "$@"; do
     continue
   fi
 
-  if out=$(git -C "$dir" pull --ff-only --quiet 2>&1); then
-    echo "$name: 取り込みました"
-  else
+  if ! out=$(git -C "$dir" pull --ff-only --quiet 2>&1); then
     echo "$name: 取り込めませんでした: $out"
+    status=1
+    continue
+  fi
+
+  # SKILL.md の frontmatter から name を読む
+  new_name=$(awk '
+    NR == 1 { if ($0 !~ /^---/) exit; next }
+    /^---/ { exit }
+    /^name:/ { sub(/^name:[ \t]*/, ""); gsub(/["\047\r]/, ""); sub(/[ \t]+$/, ""); print; exit }
+  ' "$dir/SKILL.md" 2>/dev/null)
+
+  if [ -z "$new_name" ] || [ "$new_name" = "$name" ]; then
+    echo "$name: 取り込みました"
+    continue
+  fi
+  case "$new_name" in
+    .*|*/*|*\\*)
+      echo "$name: 取り込みました。ただし、新しい名前 $new_name はフォルダ名に使えないので、フォルダ名は変えていません"
+      status=1
+      continue
+      ;;
+  esac
+  if [ -e "$skills_dir/$new_name" ]; then
+    echo "$name: 取り込みました。ただし、名前が $new_name に変わりましたが、同じ名前のフォルダがすでにあるので、フォルダ名は変えていません"
+    status=1
+    continue
+  fi
+  if err=$(mv "$dir" "$skills_dir/$new_name" 2>&1); then
+    echo "$name: 取り込みました。名前が変わったので、フォルダ名を $new_name に変えました"
+  else
+    echo "$name: 取り込みました。ただし、フォルダ名を $new_name に変えられませんでした: $err"
     status=1
   fi
 done

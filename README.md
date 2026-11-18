@@ -36,6 +36,8 @@ AIに普段の言葉で頼む。
 | pushしていないcommitがある | リモートとの食い違いを、あなたが解くため |
 | リモートから取得できない | オフラインか、gitの認証が切れているため |
 
+取り込んだスキルの名前（SKILL.md の `name`）が変わっていれば、フォルダ名も新しい名前に変える。プロジェクトの中に古い名前を書いているところがあれば、AIがその場所を見せ、直すかを聞く。
+
 会話の中ですでに読み込んでいたスキルは、取り込んだあとにAIが読み込み直すので、その会話でも新しい本文が効く。ただし古い本文も会話に残るので、確実に効くのは新しいセッションである。
 
 ## スクリプト
@@ -45,6 +47,6 @@ AIに普段の言葉で頼む。
 | スクリプト | すること |
 |---|---|
 | `sh .agents/skills/update-project-skills-skill/scripts/check.sh` | スキルごとに `git fetch` し、状態を一覧にする。手元のファイルは書き換えない |
-| `sh .agents/skills/update-project-skills-skill/scripts/pull.sh <スキル名>...` | 指定したスキルだけを `git pull --ff-only` で取り込む |
+| `sh .agents/skills/update-project-skills-skill/scripts/pull.sh <スキル名>...` | 指定したスキルだけを `git pull --ff-only` で取り込む。名前が変わっていれば、フォルダ名も変える |
 
 出力の形と状態の一覧は [SKILL.md](SKILL.md) にある。
