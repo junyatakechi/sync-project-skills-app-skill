@@ -2,11 +2,11 @@
 name: project-skills-update-app-skill
 description: "文脈: プロジェクトのスキルの更新。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   repository: "https://github.com/junyatakechi/project-skills-update-app-skill"
   design: "人の判断を切り出すAgent Skillsの設計_v3.6.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
-  dependencies: ""
+  dependencies: "github:junyatakechi/agent-operation-jayt-core-logic-skill@^2.3.0"
 ---
 
 # 目的
@@ -57,15 +57,17 @@ sh <skill-dir>/scripts/pull.sh <スキル名> [<スキル名>...]
 
 # 中核判断の委任表
 
-なし
-
-# まだ切り出していない判断の表
+### `agent-operation-jayt-core-logic-skill`
 
 | ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
 |---|---|---|---|
-| J1 | スキルの状態ごとに、取り込む候補にするか、どう伝えるか | `skill-states.md` | 状態ごとの扱いと伝え方 |
-| J2 | 取り込んだスキルの名前が変わったとき、フォルダ名と古い名前をどうするか | `renamed-skill.md` | フォルダ名を変えるかと、古い名前を書いているところの扱い |
-| J3 | 取り込んだスキルを、この会話でどう効かせるか | `reload.md` | 読み込み直すかと、伝えること |
+| J1 | スキルの状態ごとに、取り込む候補にするか、どう伝えるか | `skill-update-states.md` | 状態ごとの扱いと伝え方 |
+| J2 | 取り込んだスキルの名前が変わったとき、フォルダ名と古い名前をどうするか | `skill-update-rename.md` | フォルダ名を変えるかと、古い名前を書いているところの扱い |
+| J3 | 取り込んだスキルを、この会話でどう効かせるか | `skill-update-reload.md` | 読み込み直すかと、伝えること |
+
+# まだ切り出していない判断の表
+
+なし
 
 # 一般的な業務知識の参照表
 
