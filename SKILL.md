@@ -2,9 +2,9 @@
 name: project-skills-update-app-skill
 description: "文脈: プロジェクトのスキルの更新。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  version: "2.2.0"
-  repository: "https://github.com/junyatakechi/project-skills-update-app-skill"
-  design: "人の判断を切り出すAgent Skillsの設計_v4.0.0"
+  skill-version: "2.2.1"
+  design-name: "人の判断を切り出すAgent Skillsの設計"
+  design-version: "6.0.1"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
   dependencies: "github:junyatakechi/agent-operation-jayt-core-logic-skill@^2.3.0"
 ---
@@ -72,7 +72,7 @@ sh <skill-dir>/scripts/pull.sh <スキル名> [<スキル名>...]
 
 | ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
 |---|---|---|---|
-| J4 | スキルを取り込むとき、どのgitの操作をしないか | `git-operations.md` | しない操作 |
+| J4 | スキルを取り込むとき、どのgitの操作をしないか | [git-operations.md](references/git-operations.md) | しない操作 |
 
 # 一般的な業務知識の参照表
 
