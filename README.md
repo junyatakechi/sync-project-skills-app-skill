@@ -1,4 +1,4 @@
-# project-skills-update-app-skill
+# update-project-skills-app-skill
 
 プロジェクトのフォルダ内（`.agents/skills/`）にある、gitで管理しているスキルを、リモートの最新に更新するアプリケーションスキル。
 更新があるスキルと新しいcommitの件名を見せ、選んだスキルだけを取り込む。Claude Code と Codex のどちらでも使える。
@@ -14,7 +14,7 @@
 プロジェクトのフォルダで、`.agents/skills/` にクローンする。
 
 ```bash
-git clone https://github.com/junyatakechi/project-skills-update-app-skill.git .agents/skills/project-skills-update-app-skill
+git clone https://github.com/junyatakechi/update-project-skills-app-skill.git .agents/skills/update-project-skills-app-skill
 ```
 
 ## セットアップ
@@ -28,5 +28,5 @@ git clone https://github.com/junyatakechi/project-skills-update-app-skill.git .a
 スキル名だけを指定して呼ぶ。指名しないと、このスキルは読み込まれない。
 
 ```
-/project-skills-update-app-skill
+/update-project-skills-app-skill
 ```
