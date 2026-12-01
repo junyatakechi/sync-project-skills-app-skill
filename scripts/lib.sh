@@ -1,5 +1,30 @@
-# check.sh と pull.sh が読み込む共通の関数。単独では実行しない。
-# 読み込む前に skills_dir（.agents/skills/ の絶対パス）を決めておく。
+# check.sh・check-one.sh・pull.sh・pull-one.sh が読み込む共通の関数。単独では実行しない。
+# repo_of を呼ぶ前に skills_dir（.agents/skills/ の絶対パス）を決めておく。
+
+# 同時に動かす git の数。環境変数 SYNC_SKILLS_JOBS で変えられる。
+jobs=${SYNC_SKILLS_JOBS:-16}
+
+# 渡されたフォルダから、スキルの置き場（.agents/skills/ の絶対パス）を1行に1つ返す。
+#   - フォルダの直下に .agents/skills/ があれば、そのプロジェクトだけ。
+#   - 無ければ、直下のフォルダのうち .agents/skills/ を持つものを、すべてプロジェクトとして返す。
+#     _archived と、. で始まるフォルダは見ない。
+#   - フォルダが無ければ、終了コード1を返す。
+skills_dirs_of() {
+  base=$(cd "$1" 2>/dev/null && pwd) || return 1
+  if [ -d "$base/.agents/skills" ]; then
+    echo "$base/.agents/skills"
+    return
+  fi
+  for p in "$base"/*/; do
+    p=${p%/}
+    case "$(basename "$p")" in
+      _archived|.*) continue ;;
+    esac
+    if [ -d "$p/.agents/skills" ]; then
+      echo "$p/.agents/skills"
+    fi
+  done
+}
 
 # スキルのフォルダを管理しているgitリポジトリのフォルダを返す。
 #   - フォルダの直下に .git があれば、そのフォルダ。

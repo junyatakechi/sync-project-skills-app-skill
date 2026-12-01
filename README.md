@@ -6,7 +6,7 @@
 ## 必要なもの
 
 - `git`
-- `sh`（WindowsではGit Bash）
+- `sh` と `xargs`（WindowsではGit Bash）
 - `SKILL.md` の frontmatter の `metadata.dependencies` に書いてある依存するスキル
 
 ## インストール
@@ -30,3 +30,11 @@ git clone https://github.com/junyatakechi/sync-project-skills-app-skill.git .age
 ```
 /sync-project-skills-app-skill
 ```
+
+いくつかのプロジェクトをまとめて更新するときは、プロジェクトを並べたフォルダを渡す。直下の各プロジェクトの `.agents/skills/` を調べる（`_archived/` は除く）。
+
+```
+/sync-project-skills-app-skill ~/workspace
+```
+
+スキルごとの fetch と pull は、同時に16件まで並べて行う。件数は、環境変数 `SYNC_SKILLS_JOBS` で変えられる。
