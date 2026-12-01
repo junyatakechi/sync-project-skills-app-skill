@@ -1,7 +1,7 @@
 # sync-project-skills-app-skill
 
 プロジェクトのフォルダ内（`.agents/skills/`）にある、gitで管理しているスキルを、リモートの最新に更新するアプリケーションスキル。
-更新があるスキルと新しいcommitの件名を見せ、選んだスキルだけを取り込む。Claude Code と Codex のどちらでも使える。
+指名すると、更新があるスキルをすべて取り込み、新しいcommitの件名を見せる。Claude Code と Codex のどちらでも使える。
 
 ## 必要なもの
 
