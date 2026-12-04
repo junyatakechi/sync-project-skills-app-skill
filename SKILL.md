@@ -2,11 +2,11 @@
 name: sync-project-skills-app-skill
 description: "文脈: プロジェクトのスキルの更新。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "4.3.0"
+  skill-version: "4.4.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "7.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
-  dependencies: "github:junyatakechi/agent-operation-jayt-core-logic-skill@^2.32.0"
+  dependencies: "github:junyatakechi/agent-operation-jayt-core-logic-skill@^2.33.0"
 ---
 
 # 目的
@@ -48,11 +48,10 @@ sh <skill-dir>/scripts/pull.sh [-C <プロジェクトのフォルダ>] <スキ�
 
 ## 3. 取り込んだスキルを、新しい本文と名前ですぐ呼べるようにしたい
 
-### 3-1. 名前の変わったスキルと、この会話での効かせ方を決める
+### 3-1. 名前の変わったスキルの扱いを決める
 
 1. 取り込んだスキルの名前が変わっていたときのフォルダ名は、`J2`に聞く。
 2. プロジェクトの中で古い名前を書いているところをどうするかは、`J2`に聞く。
-3. 取り込んだスキルを、この会話でどう効かせるかは、`J3`に聞く。
 
 ## 4. 結果を伝える
 
@@ -66,7 +65,6 @@ sh <skill-dir>/scripts/pull.sh [-C <プロジェクトのフォルダ>] <スキ�
 |---|---|---|---|
 | J1 | スキルのリポジトリの状態ごとに、取り込むか、どう伝えるか | `git-github.md` | 状態ごとの扱いと伝え方 |
 | J2 | 取り込んだスキルの名前が変わったとき、フォルダ名と古い名前をどうするか | `skill-update-rename.md` | フォルダ名を変えるかと、古い名前を書いているところの扱い |
-| J3 | 取り込んだスキルを、この会話でどう効かせるか | `skill-update-reload.md` | 読み込み直すかと、伝えること |
 | J4 | スキルを取り込むとき、どのgitの操作をしないか | `git-github.md` | しない操作 |
 
 # まだ切り出していない判断の表
