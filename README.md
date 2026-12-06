@@ -17,8 +17,6 @@
 git clone https://github.com/junyatakechi/sync-project-skills-app-skill.git .claude/skills/sync-project-skills-app-skill
 ```
 
-Codex では、`.claude/skills/` を `.agents/skills/` に替えてクローンする。
-
 ## セットアップ
 
 1. 依存するスキルを、このスキルと同じ `skills/` フォルダに並べて置く。
