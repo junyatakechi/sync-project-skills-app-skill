@@ -2,7 +2,7 @@
 name: sync-project-skills-app-skill
 description: "文脈: プロジェクトのスキルの更新。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "4.5.2"
+  skill-version: "4.6.0"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
@@ -31,7 +31,8 @@ sh <skill-dir>/scripts/check.sh [<フォルダ>]
 ### 1-2. 取り込むスキルを決める
 
 1. `check.sh` の出力を材料に、`J1`に聞き、取り込むスキルと、状態ごとの伝え方を決める。
-2. `behind` が1つも無ければ、「すべて最新」とだけ伝えて終える。
+2. `J1`の答えがSSH鍵でのつなぎ直しなら、つなぎ直してから、1-1をやり直す。
+3. `behind` が1つも無ければ、「すべて最新」とだけ伝えて終える。
 
 ## 2. 手元のまだcommitしていない変更と、pushしていないcommitを失いたくない
 
@@ -64,7 +65,7 @@ sh <skill-dir>/scripts/pull.sh [-C <プロジェクトのフォルダ>] <スキ�
 
 | ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
 |---|---|---|---|
-| J1 | スキルのリポジトリの状態ごとに、取り込むか、どう伝えるか | [pull-state.md](references/pull-state.md) | 状態ごとの扱いと伝え方 |
+| J1 | スキルのリポジトリの状態ごとに、取り込むか、どう伝え、取得の認証に失敗したらどうつなぎ直すか | [pull-state.md](references/pull-state.md) | 状態ごとの扱いと伝え方と、つなぎ直し方 |
 | J2 | プロジェクトのスキルを更新するとき、取り込んだスキルの名前が変わっていたら、フォルダ名と古い名前をどうするか | [skill-update-rename.md](references/skill-update-rename.md) | フォルダ名を変えるかと、古い名前を書いているところの扱い |
 
 # 一般的な業務知識の参照表
