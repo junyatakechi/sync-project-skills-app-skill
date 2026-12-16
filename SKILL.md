@@ -2,11 +2,11 @@
 name: sync-project-skills-app-skill
 description: "文脈: プロジェクトのスキルの更新。種類: アプリケーションスキル。使う場面: 名前で指名されたときだけ使い、会話の内容からは選ばない。"
 metadata:
-  skill-version: "4.5.0"
+  skill-version: "4.5.1"
   design-name: "人の判断を切り出すAgent Skillsの設計"
   design-version: "9.0.0"
   design-url: "https://app.notion.com/p/3eaf2fd6925e8102b86fee3b6b3dd5a3"
-  dependencies: "github:junyatakechi/agent-operation-jayt-core-logic-skill@^2.33.0"
+  dependencies: "なし"
 ---
 
 # 目的
@@ -58,16 +58,14 @@ sh <skill-dir>/scripts/pull.sh [-C <プロジェクトのフォルダ>] <スキ�
 
 # 中核判断の委任表
 
-### `agent-operation-jayt-core-logic-skill`
-
-| ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
-|---|---|---|---|
-| J1 | スキルのリポジトリの状態ごとに、取り込むか、どう伝えるか | `git-github.md` | 状態ごとの扱いと伝え方 |
-| J2 | 取り込んだスキルの名前が変わったとき、フォルダ名と古い名前をどうするか | `skill-update-rename.md` | フォルダ名を変えるかと、古い名前を書いているところの扱い |
+なし
 
 # まだ切り出していない判断の表
 
-なし
+| ID | 聞きたい事 | 判断先 | 欲しい答えの形 |
+|---|---|---|---|
+| J1 | スキルのリポジトリの状態ごとに、取り込むか、どう伝えるか | [pull-state.md](references/pull-state.md) | 状態ごとの扱いと伝え方 |
+| J2 | プロジェクトのスキルを更新するとき、取り込んだスキルの名前が変わっていたら、フォルダ名と古い名前をどうするか | [skill-update-rename.md](references/skill-update-rename.md) | フォルダ名を変えるかと、古い名前を書いているところの扱い |
 
 # 一般的な業務知識の参照表
 
