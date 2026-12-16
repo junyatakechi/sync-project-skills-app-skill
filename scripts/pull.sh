@@ -2,7 +2,7 @@
 # 指定したスキルだけを、git pull --ff-only でリモートの最新にする。
 # 手元に変更があるスキルは取り込まずに飛ばす。
 # 置き場の外のリポジトリの中を指すリンクのスキルは、そのリポジトリを pull する（lib.sh の repo_of）。
-# pull は、同時に【SYNC_SKILLS_JOBS（既定16）】件まで並べて行う（pull-one.sh）。
+# pull は、同時に【SYNC_SKILLS_JOBS（既定16）】件まで並べて行う（pull-one.sh）。同じリポジトリのスキルは、同時に行わない（lib.sh の queue）。
 # 取り込んだあと、SKILL.md の name がフォルダ名と違えば、フォルダ名を name に変える。フォルダ名の変更は、1件ずつ順に行う。
 # -C でプロジェクトのフォルダを渡すと、そのプロジェクトの .agents/skills/ のスキルを取り込む。渡さなければ、このスクリプトのある置き場。
 # 出力: 1行に1スキル。「スキル名: 結果」。
@@ -48,9 +48,9 @@ trap 'rm -rf "$PULL_OUT"' EXIT
 i=0
 for name in "$@"; do
   i=$((i + 1))
-  printf '%s\0%s\0%s\0' "$i" "$skills_dir" "$name"
-done > "$PULL_OUT/list"
-xargs -0 -n 3 -P "$jobs" sh "$script_dir/pull-one.sh" < "$PULL_OUT/list"
+  queue "$PULL_OUT" "$i" "$skills_dir" "$name"
+done
+run_queue "$PULL_OUT" "$script_dir/pull-one.sh"
 
 # 指定した順に結果を出し、名前が変わったスキルのフォルダ名を変える
 status=0

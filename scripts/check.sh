@@ -1,7 +1,7 @@
 #!/bin/sh
 # プロジェクトの .agents/skills/ の下にある、gitで管理しているスキルごとに、リモートの更新があるかを調べる。
 # git fetch でリモートの情報を取ってくるだけで、手元のファイルは書き換えない。
-# スキルごとの fetch は、同時に【SYNC_SKILLS_JOBS（既定16）】件まで並べて行う（check-one.sh）。
+# スキルごとの fetch は、同時に【SYNC_SKILLS_JOBS（既定16）】件まで並べて行う（check-one.sh）。同じリポジトリのスキルは、同時に行わない（lib.sh の queue）。
 #
 # 出力: 1行に1スキル。タブ区切りで「スキル名 状態 新しいcommitの件数」。
 #   状態: latest       リモートと同じ
@@ -52,12 +52,10 @@ printf '%s\n' "$dirs" | while IFS= read -r sd; do
   for dir in "$sd"/*/; do
     [ -d "$dir" ] || continue
     i=$((i + 1))
-    printf '%s\0%s\0%s\0' "$i" "$sd" "$(basename "$dir")"
+    queue "$CHECK_OUT" "$i" "$sd" "$(basename "$dir")"
   done
-done > "$CHECK_OUT/list"
-if [ -s "$CHECK_OUT/list" ]; then
-  xargs -0 -n 3 -P "$jobs" sh "$script_dir/check-one.sh" < "$CHECK_OUT/list"
-fi
+done
+run_queue "$CHECK_OUT" "$script_dir/check-one.sh"
 
 # 調べた順に出力する
 i=0

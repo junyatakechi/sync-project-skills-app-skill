@@ -26,6 +26,33 @@ skills_dirs_of() {
   done
 }
 
+# 調べる・取り込むスキルを、「番号・置き場・スキル名」の組で列に足す。$1: 列を置くフォルダ、$2〜$4: その組。
+#   同じリポジトリのスキルが2つ目からは、別の列（rest）に足す。1つのリポジトリで git を同時に動かすと、失敗するため。
+queued="|"
+queue() {
+  skills_dir=$3
+  repo=$(repo_of "$3/$4")
+  list=list
+  if [ -n "$repo" ]; then
+    repo=$(cd "$repo" && pwd -P)
+    case "$queued" in
+      *"|$repo|"*) list=rest ;;
+    esac
+    queued="$queued$repo|"
+  fi
+  printf '%s\0%s\0%s\0' "$2" "$3" "$4" >> "$1/$list"
+}
+
+# queue で足したスキルごとに、スクリプトを動かす。list は並べて行い、終わってから rest を1件ずつ行う。$1: 列を置いたフォルダ、$2: スクリプト
+run_queue() {
+  if [ -s "$1/list" ]; then
+    xargs -0 -n 3 -P "$jobs" sh "$2" < "$1/list"
+  fi
+  if [ -s "$1/rest" ]; then
+    xargs -0 -n 3 sh "$2" < "$1/rest"
+  fi
+}
+
 # スキルのフォルダを管理しているgitリポジトリのフォルダを返す。
 #   - フォルダの直下に .git があれば、そのフォルダ。
 #   - フォルダがリンク（シンボリックリンク・ジャンクション）で、置き場の外にある
